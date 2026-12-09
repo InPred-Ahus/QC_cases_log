@@ -56,7 +56,9 @@ fig_ids <- c(
   "IGV_RNA_tracks_DC2",                     # DC2: Figure 24
   "CV_above_th_DC3",                        # DC3: Figure 25
   "Low_RNA_depth_DC3",                      # DC3: Figure 26
-  "insert_alignment_CV1"                    # CV1: Figure 27
+  "insert_alignment_CV1",                   # CV1: Figure 27
+  "Poor_variant_alignment_CV2_a",           # CV2: Figure 28
+  "Poor_variant_alignment_CV2_b"            # CV2: Figure 29
 )
 
 # Returns the figure number for a given ID.
@@ -911,7 +913,7 @@ reason as those shown in **DC2**.
 
 In this case the *MAD coverage* score is within the normal range, however when we 
 observe the RNA QC metrics the **Coefficient of variation (CV) for genes at median coverage >500**
-is high, above the thresholds (Figure `r fig_ref("insert_alignment_CV1")`).
+is high, above the thresholds (Figure `r fig_ref("CV_above_th_DC3")`).
 
 This *CV* metric can be interpreted as a measurement of the variation of base coverage
 across transcriots with high coverage. Low values correspond to uniform distribution
@@ -1022,5 +1024,41 @@ of reads.
 **Sample**: *IPA0728*
 
 <br>
+
+<br>
+
+
+<br>
+
+### CV2: variant originally included needed to be excluded due to poor alignement quality
+
+<br>
+
+In this case the variant was originally included in the variant list, however when we looked at the alignment it appeard that the variant was at the end of every amplicon and every amplicon with he variant present was missaligned at the end.
+The variant was therefore excluded from the final variant list (Figure `r fig_ref("Poor_variant_alignment_CV2_a")` and `r fig_ref("Poor_variant_alignment_CV2_b")`). 
+
+```{r 028, echo=FALSE, results='asis'}
+insert.fig.toggle(
+  fig.id = "Poor_variant_alignment_CV2_a",
+  button.label = paste0("Figure ", fig_ref("Poor_variant_alignment_CV2_a")),
+  img.src = "fig/028_variant_poor_alginment.png",
+  fig.width = "95%",
+  fig.cap = "Every amplicon with the variant is missaligned at the end. The variant is also at the end of every amplicon."
+)
+
+```
+```{r 029, echo=FALSE, results='asis'}
+insert.fig.toggle(
+  fig.id = "Poor_variant_alignment_CV2_b",
+  button.label = paste0("Figure ", fig_ref("Poor_variant_alignment_CV2_b")),
+  img.src = "fig/029_variant_poor_alginment.png",
+  fig.width = "95%",
+  fig.cap = "Every amplicon with the variant is missaligned at the end. The variant is also at the end of every amplicon."
+)
+
+```
+<br>
+
+**Sample**: *IPA0791*
 
 <br>
