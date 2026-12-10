@@ -909,7 +909,7 @@ so the data is still usable.
 
 In this case the DNA/RNA conconcordance = 0.78, again, quite close to the suggested
 threshold (>= 0.8). But in this case the reason of the discordance is due to another
-reason as those shown in **DC2**.
+reason as that one shown in **DC2**.
 
 In this case the *MAD coverage* score is within the normal range, however when we 
 observe the RNA QC metrics the **Coefficient of variation (CV) for genes at median coverage >500**
@@ -934,7 +934,7 @@ insert.fig.toggle(
 
 <br>
 
-When we obserbe the *RNA depth* of the variants before QC, we noticed that the Depth
+When we observe the *RNA depth* of the variants before QC, we noticed that the Depth
 values are low (under 100) for all variants. This low depth may explain the DNA-RNA
 discordance reported for this sample.
 
@@ -959,7 +959,7 @@ depth.
 <br>
 
 **Solution**: we report this to the interpreters. Depending in the DNA variants,
-it may require to repeat the RNa sequencing.
+it may require to repeat the RNA sequencing.
 
 <br>
 
@@ -993,7 +993,7 @@ the aligner is confused and assign that as a deletion.
 
 However, the *T>C* is not in the list of reported variants.
 
-```{r 023, echo=FALSE, results='asis'}
+```{r insert_alignment_CV1, echo=FALSE, results='asis'}
 insert.fig.toggle(
   fig.id = "insert_alignment_CV1",
   button.label = paste0("Figure ", fig_ref("insert_alignment_CV1")),
