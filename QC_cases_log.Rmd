@@ -58,7 +58,9 @@ fig_ids <- c(
   "Low_RNA_depth_DC3",                      # DC3: Figure 26
   "insert_alignment_CV1",                   # CV1: Figure 27
   "Poor_variant_alignment_CV2_a",           # CV2: Figure 28
-  "Poor_variant_alignment_CV2_b"            # CV2: Figure 29
+  "Poor_variant_alignment_CV2_b",           # CV2: Figure 29
+  "WL1_low_QC_metrics",                     # WL1: Figure 30
+  "WL1_sections_2_and_3"                    # WL1: Figure 31
 )
 
 # Returns the figure number for a given ID.
@@ -1062,3 +1064,70 @@ insert.fig.toggle(
 **Sample**: *IPA0791*
 
 <br>
+
+<br>
+
+## WL: WhiteList variants
+
+<br>
+
+This section shows example of using the *WhiteList* when the sequence quality is low and we
+want to know if the confidence of the variants reported is affected by the low quality of the sample.
+
+<br>
+
+### WL1: Low quality sample rescued by WhiteList
+
+<br>
+
+In this case the sample did not pass many DNA QC metrics (Figure `r fig_ref("WL1_low_QC_metrics")`).
+The reported QC metrics correspond to all the regions in the gene panel, but we want to check
+whether the regions of interest (the *WhiteList* variants) are affected by the low quality of the sample. 
+
+```{r WL1_low_QC_metrics, echo=FALSE, results='asis'}
+insert.fig.toggle(
+  fig.id = "WL1_low_QC_metrics",
+  button.label = paste0("Figure ", fig_ref("WL1_low_QC_metrics")),
+  img.src = "fig/030_low_QC_sample.png",
+  fig.width = "65%",
+  fig.cap = "Many DNA QC metrics are below the thresholds: median exon coverage, exon with base coverage >= 500, usable MS sites, CNV coverage MAD."
+)
+
+```
+
+<br>
+
+The *WhiteList* is a list of variants that are known to be actionable and therefore we want to check if they are present in the sample. 
+So far the list includes a list of 169 variants corresponding to 110 sites (loci) in 6 genes (*BRAF*, *ERBB2*, *PIK3CA*, *HRAS*, *NRAS*, *TERT*).
+
+The file **${sample_ID}_whiteList_details.tsv** contains the list of variants to be checked and it is divided in 3 sections:
+
+- **Section 1**: list of variants and QC metrics. Each variant has a row with the QC metrics and the variant information. The QC metrics are used to determine if the variant is reliable or not.
+- **Section 2**: summary of all variants with the number of sites (callable / total) and the average and median coverage (sequencing depth) of these sites (Figure `r fig_ref("WL1_sections_2_and_3")`).
+- **Section 3**: summary of the exonic areas of selected genes (*BRAF* and *ERBB2*) summary with the number of sites (callable / total) and the average and median coverage (sequencing depth) of these sites (Figure `r fig_ref("WL1_sections_2_and_3")`).
+
+```{r WL1_sections_2_and_3, echo=FALSE, results='asis'}
+insert.fig.toggle(
+  fig.id = "WL1_sections_2_and_3",
+  button.label = paste0("Figure ", fig_ref("WL1_sections_2_and_3")),
+  img.src = "fig/031_WL1_sections_2_and_3.png",
+  fig.width = "95%",
+  fig.cap = "Section 2 and 3 of the ${sample_ID}_whiteList_details.tsv file. Section 2 shows the summary of all variants and section 3 shows the summary of the exonic areas of selected genes (BRAF and ERBB2)."
+)
+
+```
+<br>
+
+**Explanation**: we have to evaluate whether the sequencing depth is sufficient for reliable variant calling, either for all the sites and the exonic regions.
+
+<br>
+
+**Solution**: the ratio of callable/total sites in general and for the exonic regions is above 0.98, this means that almost all the sites were sequenced.
+The general mean and median coverage are above 100, although in other samples these values are higher, it is enough to consider that the sample is reliable for variant calling in the *WhiteList* regions.
+The mean and median coverage for the exonic regions of *BRAF* and *ERBB2* is just above 50, which is borderline but enough, as we usually use a depth >= 50 for variant calling.
+
+We conclude that the sample is reliable enough to proceed for interpretation.
+
+<br>
+
+**Sample**: *IPA0810*
